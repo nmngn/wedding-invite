@@ -134,7 +134,8 @@
       if (screen) screen.classList.add("is-dismissed");
       document.body.classList.remove("is-locked");
       document.body.classList.add("is-opened");
-    }, 1150);
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }, 2600);
   }
 
   function resetEnvelopePreview() {
@@ -857,7 +858,7 @@
     const heroPhoto = document.querySelector(".hero-photo");
     const storyTimeline = document.getElementById("story-timeline");
     const timelineProgress = document.getElementById("timeline-progress");
-    const sections = ["invitation", "events", "gallery", "rsvp"]
+    const sections = ["invitation", "events", "rsvp"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const navLinks = document.querySelectorAll(".fnav-link");
