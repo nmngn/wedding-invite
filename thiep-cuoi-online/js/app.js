@@ -586,10 +586,10 @@
         const fd = new FormData(form);
         const name = String(fd.get("name") || "").trim();
         const relation = String(fd.get("relation") || "").trim();
+        const guestSide = String(fd.get("guestSide") || "Nhà Trai");
         const attendance = String(fd.get("attendance") || "yes");
-        const eventChoice = String(fd.get("eventChoice") || "Tiệc Cưới Tối");
+        const eventChoice = String(fd.get("eventChoice") || "Tiệc Rượu Chung Vui");
         const guests = Number(fd.get("guests") || 1);
-        const diet = String(fd.get("diet") || "").trim();
         const wish = String(fd.get("wish") || "").trim();
 
         if (!name) {
@@ -601,10 +601,11 @@
         const payload = {
           name,
           relation,
+          guestSide,
           attendance,
           eventChoice,
           guests: attendance === "yes" ? guests : 0,
-          diet,
+          diet: guestSide,
           wish,
           submittedAt: new Date().toISOString()
         };
@@ -637,7 +638,7 @@
             const newWish = {
               id: `u-${Date.now()}`,
               name,
-              relation: relation || (attendance === "yes" ? `Tham dự (${guests} khách)` : "Gửi lời chúc từ xa"),
+              relation: relation || `${guestSide} · ${attendance === "yes" ? `Tham dự (${guests} khách)` : "Gửi lời chúc từ xa"}`,
               message: wish,
               time: "Vừa xong",
               likes: 1
