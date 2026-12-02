@@ -67,11 +67,12 @@
   }
 
   // -----------------------------------------------------------------------
-  // 2. PERSONALIZED GUEST NAME (?guest=...)
+  // 2. PERSONALIZED GUEST NAME (?name=... or ?guest=...)
   // -----------------------------------------------------------------------
   function applyGuestPersonalization(customName) {
     const params = new URLSearchParams(window.location.search);
-    const guestFromUrl = customName !== undefined ? customName : params.get("guest");
+    const urlGuestParam = params.get("name") || params.get("guest");
+    const guestFromUrl = customName !== undefined ? customName : urlGuestParam;
     const displayName =
       guestFromUrl && guestFromUrl.trim() !== ""
         ? guestFromUrl.trim()
@@ -83,6 +84,7 @@
     const heroPill = document.getElementById("hero-guest-pill");
     const heroGuestEl = document.getElementById("hero-guest-name");
     const rsvpNameInput = document.getElementById("rsvp-name");
+    const openHostBtn = document.getElementById("open-host-tool-btn");
 
     if (guestFromUrl && guestFromUrl.trim() !== "") {
       if (heroGuestEl) heroGuestEl.textContent = displayName;
@@ -90,6 +92,11 @@
       if (rsvpNameInput && !rsvpNameInput.value) rsvpNameInput.value = displayName;
     } else if (heroPill) {
       heroPill.hidden = true;
+    }
+
+    if (openHostBtn && urlGuestParam && urlGuestParam.trim() !== "") {
+      openHostBtn.hidden = true;
+      openHostBtn.style.display = "none";
     }
   }
 
@@ -282,13 +289,17 @@
           <h4 class="event-venue-name">${escapeHtml(ev.venueName)}</h4>
           <p class="event-address">${escapeHtml(ev.address)}</p>
           <p class="event-note">${escapeHtml(ev.note)}</p>
-          <a href="${escapeHtml(ev.mapUrl)}" target="_blank" rel="noopener noreferrer" class="event-btn-map">
+          ${
+            ev.mapUrl
+              ? `<a href="${escapeHtml(ev.mapUrl)}" target="_blank" rel="noopener noreferrer" class="event-btn-map">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
             <span>Chỉ Đường Bản Đồ</span>
-          </a>
+          </a>`
+              : ""
+          }
         </article>
       `
         )
@@ -427,10 +438,31 @@
   // -----------------------------------------------------------------------
   // 7. RSVP & LIVE WISHES WALL
   // -----------------------------------------------------------------------
+  let remoteWishes = null;
+
+  async function fetchSharedWishes() {
+    if (!cfg.rsvp?.webhookUrl) return;
+    try {
+      const res = await fetch(cfg.rsvp.webhookUrl, { method: "GET" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : Array.isArray(data.wishes) ? data.wishes : [];
+      remoteWishes = list
+        .filter((w) => w && w.name && w.message)
+        .slice(0, 100);
+      renderWishes(false);
+    } catch {
+      // Fallback to localStorage wishes if offline or endpoint unavailable
+    }
+  }
+
   function loadWishes() {
+    if (remoteWishes !== null) {
+      return remoteWishes.slice(0, 100);
+    }
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_WISHES) || "[]");
-      return [...saved, ...cfg.initialWishes];
+      return [...saved, ...cfg.initialWishes].slice(0, 100);
     } catch {
       return [...cfg.initialWishes];
     }
@@ -448,7 +480,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_WISHES) || "[]");
       saved.unshift(wishObj);
-      localStorage.setItem(STORAGE_KEY_WISHES, JSON.stringify(saved.slice(0, 60)));
+      localStorage.setItem(STORAGE_KEY_WISHES, JSON.stringify(saved.slice(0, 100)));
     } catch {
       // Ignore storage quota issues
     }
@@ -462,6 +494,11 @@
     const wishes = loadWishes();
     const liked = loadLikedSet();
     if (countEl) countEl.textContent = String(wishes.length);
+
+    if (wishes.length === 0) {
+      list.innerHTML = `<p style="text-align:center;color:var(--ink-subtle);padding:24px 12px;font-size:0.9rem;">Chưa có lời chúc nào — hãy là người đầu tiên gửi lời chúc đến Cô Dâu &amp; Chú Rể!</p>`;
+      return;
+    }
 
     list.innerHTML = wishes
       .map((w, idx) => {
@@ -571,52 +608,72 @@
           submittedAt: new Date().toISOString()
         };
 
-        // Optional external webhook POST
-        if (cfg.rsvp.webhookUrl) {
-          try {
-            await fetch(cfg.rsvp.webhookUrl, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(payload)
-            });
-          } catch {
-            // Continue gracefully
+        const submitBtn = document.getElementById("rsvp-submit-btn");
+        if (submitBtn?.disabled) return;
+        const originalBtnHtml = submitBtn ? submitBtn.innerHTML : "";
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add("is-loading");
+          submitBtn.innerHTML = `<span class="btn-spinner" aria-hidden="true"></span><span>Đang gửi...</span>`;
+        }
+
+        try {
+          // Optional external webhook POST (text/plain avoids CORS preflight on Google Apps Script)
+          if (cfg.rsvp.webhookUrl) {
+            try {
+              await fetch(cfg.rsvp.webhookUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+              });
+            } catch {
+              // Continue gracefully
+            }
+          }
+
+          // Save wish to live guestbook if written
+          if (wish) {
+            const newWish = {
+              id: `u-${Date.now()}`,
+              name,
+              relation: relation || (attendance === "yes" ? `Tham dự (${guests} khách)` : "Gửi lời chúc từ xa"),
+              message: wish,
+              time: "Vừa xong",
+              likes: 1
+            };
+            saveWish(newWish);
+            if (remoteWishes !== null) {
+              remoteWishes.unshift(newWish);
+            }
+            renderWishes(true);
+          }
+
+          if (window.triggerLuxuryBurst) {
+            const rect = submitBtn ? submitBtn.getBoundingClientRect() : null;
+            window.triggerLuxuryBurst(
+              rect ? rect.left + rect.width / 2 : window.innerWidth / 2,
+              rect ? rect.top : window.innerHeight / 2,
+              72
+            );
+          }
+
+          if (successMsg) {
+            successMsg.textContent =
+              attendance === "yes"
+                ? `Cảm ơn ${name}! Chúng tôi rất mong chờ được đón tiếp bạn (${guests} khách · ${eventChoice}) trong ngày vui trọng đại.`
+                : `Cảm ơn ${name} đã gửi phản hồi và lời chúc tốt đẹp đến gia đình chúng tôi.`;
+          }
+
+          form.hidden = true;
+          if (successEl) successEl.hidden = false;
+          showToast("Đã gửi xác nhận thành công!");
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove("is-loading");
+            submitBtn.innerHTML = originalBtnHtml;
           }
         }
-
-        // Save wish to live guestbook if written
-        if (wish) {
-          saveWish({
-            id: `u-${Date.now()}`,
-            name,
-            relation: relation || (attendance === "yes" ? `Tham dự (${guests} khách)` : "Gửi lời chúc từ xa"),
-            message: wish,
-            time: "Vừa xong",
-            likes: 1
-          });
-          renderWishes(true);
-        }
-
-        if (window.triggerLuxuryBurst) {
-          const btn = document.getElementById("rsvp-submit-btn");
-          const rect = btn ? btn.getBoundingClientRect() : null;
-          window.triggerLuxuryBurst(
-            rect ? rect.left + rect.width / 2 : window.innerWidth / 2,
-            rect ? rect.top : window.innerHeight / 2,
-            72
-          );
-        }
-
-        if (successMsg) {
-          successMsg.textContent =
-            attendance === "yes"
-              ? `Cảm ơn ${name}! Chúng tôi rất mong chờ được đón tiếp bạn (${guests} khách · ${eventChoice}) trong ngày vui trọng đại.`
-              : `Cảm ơn ${name} đã gửi lời phản hồi và lời chúc tốt đẹp. Dù ở xa, tấm lòng của bạn luôn khiến chúng tôi ấm áp!`;
-        }
-
-        form.hidden = true;
-        if (successEl) successEl.hidden = false;
-        showToast("Đã gửi xác nhận thành công!");
       });
     }
 
@@ -708,7 +765,7 @@
     function updateGeneratedUrl() {
       const base = window.location.href.split("?")[0].split("#")[0];
       const name = (guestInput?.value || "").trim();
-      const url = name ? `${base}?guest=${encodeURIComponent(name)}` : base;
+      const url = name ? `${base}?name=${encodeURIComponent(name)}` : base;
       if (urlOutput) urlOutput.value = url;
     }
 
@@ -800,7 +857,7 @@
     const heroPhoto = document.querySelector(".hero-photo");
     const storyTimeline = document.getElementById("story-timeline");
     const timelineProgress = document.getElementById("timeline-progress");
-    const sections = ["invitation", "story", "events", "gallery", "rsvp"]
+    const sections = ["invitation", "events", "gallery", "rsvp"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const navLinks = document.querySelectorAll(".fnav-link");
@@ -848,6 +905,7 @@
   renderEvents();
   renderGallery();
   renderWishes();
+  fetchSharedWishes();
   setupEnvelopeListeners();
   setupCountdown();
   setupLightbox();

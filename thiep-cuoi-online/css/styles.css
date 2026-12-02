@@ -996,7 +996,7 @@ body.is-opened .hero-photo {
 }
 
 .family-label {
-  display: inline-block;
+  display: block;
   font-size: 0.72rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -1010,8 +1010,11 @@ body.is-opened .hero-photo {
   font-size: 1.25rem;
   line-height: 1.5;
   color: var(--espresso);
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  margin: 0 auto;
 }
 
 .family-address {
@@ -1059,10 +1062,15 @@ body.is-opened .hero-photo {
   align-items: center;
 }
 
+.arch-frame-box {
+  position: relative;
+  width: 100%;
+}
+
 .arch-frame-outline {
   position: absolute;
-  inset: -12px -12px 26px 12px;
-  border-radius: 220px 220px 18px 18px;
+  inset: -10px;
+  border-radius: 230px 230px 24px 24px;
   border: 1px solid rgba(181, 141, 82, 0.52);
   pointer-events: none;
 }
@@ -1720,6 +1728,10 @@ body.is-opened .hero-photo {
   gap: 18px;
 }
 
+.rsvp-form[hidden] {
+  display: none;
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1.3fr 0.7fr;
@@ -1863,10 +1875,32 @@ body.is-opened .hero-photo {
   transition: transform 0.3s var(--ease-luxury), box-shadow 0.3s ease, filter 0.3s ease;
 }
 
-.btn-primary-luxury:hover {
+.btn-primary-luxury:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 16px 34px rgba(35, 29, 25, 0.3);
   filter: brightness(1.08);
+}
+
+.btn-primary-luxury:disabled,
+.btn-primary-luxury.is-loading {
+  opacity: 0.78;
+  cursor: wait;
+  transform: none;
+}
+
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(244, 232, 209, 0.35);
+  border-top-color: var(--gold-pale);
+  border-radius: 50%;
+  animation: rsvpSpin 0.75s linear infinite;
+}
+
+@keyframes rsvpSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .btn-subtle-outline {

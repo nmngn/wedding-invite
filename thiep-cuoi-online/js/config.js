@@ -9,42 +9,42 @@
 window.WEDDING_CONFIG = {
   // 1. THÔNG TIN CÔ DÂU & CHÚ RỂ
   couple: {
-    groomShortName: "Minh Khôi",
-    groomFullName: "Nguyễn Minh Khôi",
-    groomTitle: "Trưởng Nam",
+    groomShortName: "Văn Long",
+    groomFullName: "Nguyễn Văn Long",
+    groomTitle: "Chú Rể",
     groomParents: {
-      father: "Ông Nguyễn Văn Hùng",
-      mother: "Bà Trần Thị Lan Anh",
-      address: "Quận 3, TP. Hồ Chí Minh"
+      father: "Ông Nguyễn Văn Lưu",
+      mother: "Bà Đỗ Thị Thiện",
+      address: "Thôn Hoà Bình, xã Hải Lựu, Tỉnh Phú Thọ"
     },
-    groomBio: "Chàng kiến trúc sư trầm tĩnh, yêu cà phê sáng, ánh nắng chiều và nụ cười của Minh An hơn mọi bản vẽ trên đời.",
+    groomBio: "Chàng trai chân thành, ấm áp, luôn trân trọng những khoảnh khắc bình dị và hạnh phúc bên gia đình cùng người thương.",
 
-    brideShortName: "Minh An",
-    brideFullName: "Lê Ngọc Minh An",
-    brideTitle: "Út Nữ",
+    brideShortName: "Thuỳ Linh",
+    brideFullName: "Nguyễn Thị Thuỳ Linh",
+    brideTitle: "Cô Dâu",
     brideParents: {
-      father: "Ông Lê Hoàng Nam",
-      mother: "Bà Phạm Thu Hà",
-      address: "Quận Hoàn Kiếm, Hà Nội"
+      father: "Ông Nguyễn Văn Vĩ",
+      mother: "Bà Nguyễn Thị Toàn",
+      address: "Thôn Hạ, xã Hải Lựu, Tỉnh Phú Thọ"
     },
-    brideBio: "Cô gái yêu nghệ thuật, mùi hoa hồng trắng và luôn tin rằng những điều đẹp đẽ nhất sẽ đến vào đúng thời điểm.",
+    brideBio: "Cô gái dịu dàng, yêu sự tinh tế và luôn tin rằng những điều đẹp đẽ nhất sẽ đến vào đúng thời điểm.",
 
-    monogram: "K & A",
-    hashtag: "#KhoiAnForever",
+    monogram: "L & L",
+    hashtag: "#LongLinhForever",
     quote: "“Giữa muôn vạn người lướt qua nhau, thật may mắn vì chúng ta đã chọn dừng lại và nắm tay nhau đi đến hết cuộc đời.”",
-    quoteAuthor: "Minh Khôi & Minh An"
+    quoteAuthor: "Văn Long & Thuỳ Linh"
   },
 
   // 2. NGÀY GIỜ CHÍNH THỨC (Dùng cho Đồng hồ Đếm ngược & File Lịch .ics)
   weddingDate: {
-    iso: "2026-12-20T18:00:00+07:00", // YYYY-MM-DDTHH:mm:ss+07:00
-    displayDate: "20 · 12 · 2026",
-    dayOfWeek: "Chủ Nhật",
-    solarFull: "Chủ Nhật, ngày 20 tháng 12 năm 2026",
-    lunarFull: "Nhằm ngày 12 tháng 11 năm Bính Ngọ",
-    calendarTitle: "Lễ Cưới Minh Khôi & Minh An",
-    calendarLocation: "The Reverie Saigon — 22-36 Nguyễn Huệ, Quận 1, TP. HCM",
-    calendarDescription: "Trân trọng kính mời bạn đến chung vui trong ngày trọng đại của Minh Khôi & Minh An."
+    iso: "2026-12-28T11:00:00+07:00", // YYYY-MM-DDTHH:mm:ss+07:00
+    displayDate: "28 · 12 · 2026",
+    dayOfWeek: "Thứ Hai",
+    solarFull: "Thứ Hai, ngày 28 tháng 12 năm 2026",
+    lunarFull: "Nhằm ngày 20 tháng 11 năm Bính Ngọ",
+    calendarTitle: "Lễ Cưới Văn Long & Thuỳ Linh",
+    calendarLocation: "Thôn Hoà Bình, xã Hải Lựu, Tỉnh Phú Thọ",
+    calendarDescription: "Trân trọng kính mời bạn đến chung vui trong ngày trọng đại của Văn Long & Thuỳ Linh."
   },
 
   // 3. LỜI MỜI MẶC ĐỊNH (Tự động cá nhân hóa nếu URL có ?guest=Tên+Khách)
@@ -125,28 +125,28 @@ window.WEDDING_CONFIG = {
   // 6. LỊCH TRÌNH SỰ KIỆN & ĐỊA ĐIỂM
   events: [
     {
-      id: "ceremony",
-      badge: "Nghi Lễ Gia Tiên",
-      title: "Lễ Thành Hôn",
-      time: "09:00 Sáng",
-      dateSolar: "Chủ Nhật, 20.12.2026",
-      dateLunar: "(12/11 Bính Ngọ)",
-      venueName: "Tư Gia Nhà Trai",
-      address: "182 Nam Kỳ Khởi Nghĩa, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh",
-      mapUrl: "https://maps.google.com/?q=182+Nam+Ky+Khoi+Nghia+Quan+3+Ho+Chi+Minh",
-      note: "Nghi lễ truyền thống ấm cúng cùng đại gia đình hai họ."
-    },
-    {
       id: "reception",
       badge: "Tiệc Cưới Thân Mật",
       title: "Tiệc Rượu Chung Vui",
-      time: "18:00 Tối",
-      dateSolar: "Chủ Nhật, 20.12.2026",
-      dateLunar: "(12/11 Bính Ngọ)",
-      venueName: "La Scala Ballroom — The Reverie Saigon",
-      address: "22-36 Nguyễn Huệ, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh",
-      mapUrl: "https://maps.google.com/?q=The+Reverie+Saigon+Ho+Chi+Minh",
-      note: "Đón khách từ 17:30 · Khai tiệc lúc 18:30. Có bãi đỗ xe ô tô miễn phí tại hầm B2."
+      time: "17:00 Chiều",
+      dateSolar: "Chủ Nhật, 27.12.2026",
+      dateLunar: "(19/11 Bính Ngọ)",
+      venueName: "Tư Gia Nhà Trai",
+      address: "Thôn Hoà Bình, xã Hải Lựu, Tỉnh Phú Thọ",
+      mapUrl: "https://maps.app.goo.gl/sBN8zkeqUThgNGx2A?g_st=ic",
+      note: "Trân trọng kính mời Quý khách tới dự bữa cơm thân mật chung vui cùng gia đình chúng tôi."
+    },
+    {
+      id: "ceremony",
+      badge: "Nghi Lễ Thành Hôn",
+      title: "Lễ Thành Hôn",
+      time: "11:00 Trưa",
+      dateSolar: "Thứ Hai, 28.12.2026",
+      dateLunar: "(20/11 Bính Ngọ)",
+      venueName: "Tư Gia Nhà Trai",
+      address: "Thôn Hoà Bình, xã Hải Lựu, Tỉnh Phú Thọ",
+      mapUrl: "",
+      note: "Nghi lễ Thành Hôn chính thức được cử hành tại Tư Gia Nhà Trai."
     }
   ],
 
@@ -176,8 +176,8 @@ window.WEDDING_CONFIG = {
   // Nếu để trống "", website sẽ tự phát giai điệu Piano / Music Box lãng mạn được tổng hợp tinh tế bằng Web Audio!
   music: {
     enabled: true,
-    title: "Clair de L'Amour · Piano",
-    audioUrl: ""
+    title: "Em Đồng Ý (I Do) · Đức Phúc x 911",
+    audioUrl: "assets/audio/em-dong-y-i-do.mp3"
   },
 
   // 10. HỘP MỪNG CƯỚI (VIETQR / CHUYỂN KHOẢN)
@@ -190,7 +190,7 @@ window.WEDDING_CONFIG = {
       bankName: "Vietcombank (VCB)",
       bankCode: "VCB",
       accountNumber: "0123456789",
-      accountName: "NGUYEN MINH KHOI",
+      accountName: "NGUYEN VAN LONG",
       qrImageUrl: "" // Để trống để tự hiển thị thẻ QR mẫu hoặc dán link ảnh QR của bạn
     },
     bride: {
@@ -198,7 +198,7 @@ window.WEDDING_CONFIG = {
       bankName: "Techcombank (TCB)",
       bankCode: "TCB",
       accountNumber: "9876543210",
-      accountName: "LE NGOC MINH AN",
+      accountName: "NGUYEN THI THUY LINH",
       qrImageUrl: ""
     }
   },
@@ -206,38 +206,9 @@ window.WEDDING_CONFIG = {
   // 11. KẾT NỐI RSVP BACKEND (Tùy chọn sau này: Google Apps Script, Formspree, Supabase...)
   // Khi để trống "", RSVP và Lời chúc vẫn hoạt động mượt mà ngay trên trình duyệt (lưu localStorage).
   rsvp: {
-    webhookUrl: ""
+    webhookUrl: "https://script.google.com/macros/s/AKfycbyTn54O5XFKxfaJpX_wHfouy5RkuEn-EWw3s3Pz8bJUFTpFS3aoLS1l1J3R6LonIa5s/exec"
   },
 
   // 12. LỜI CHÚC MẪU BAN ĐẦU (Sẽ gộp chung với lời chúc khách mới gửi)
-  initialWishes: [
-    {
-      name: "Chị Minh Thư & Anh Đức",
-      relation: "Bạn thân đại học",
-      message: "Chúc hai em trăm năm hạnh phúc, luôn nắm chặt tay nhau và giữ trọn vẹn nụ cười ngọt ngào như ngày đầu tiên nhé! Thiệp cưới đẹp xuất sắc luôn á!",
-      time: "Hôm nay",
-      likes: 12
-    },
-    {
-      name: "Gia đình Bác Hùng",
-      relation: "Người thân nhà trai",
-      message: "Chúc mừng hai con Minh Khôi và Minh An chính thức về chung một nhà. Chúc hai con sống đời viên mãn, sớm đón thiên thần nhỏ!",
-      time: "Hôm qua",
-      likes: 9
-    },
-    {
-      name: "Hoàng Yến",
-      relation: "Đồng nghiệp Cô Dâu",
-      message: "Ngưỡng mộ chuyện tình 5 năm đẹp như phim của hai bạn quá! Chắc chắn sẽ lên đồ thật xinh để đi ăn tiệc và chụp ảnh cùng cô dâu đẹp nhất năm!",
-      time: "2 ngày trước",
-      likes: 15
-    },
-    {
-      name: "Quốc Bảo",
-      relation: "Hội bạn kiến trúc",
-      message: "Cuối cùng chàng kiến trúc sư khó tính nhất nhóm cũng chịu lập gia đình! Chúc hai bạn xây dựng một tổ ấm thật bền vững và tràn ngập tiếng cười.",
-      time: "3 ngày trước",
-      likes: 8
-    }
-  ]
+  initialWishes: []
 };
