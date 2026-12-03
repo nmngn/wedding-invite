@@ -189,17 +189,17 @@ window.WEDDING_CONFIG = {
       label: "Mừng Chú Rể",
       bankName: "Vietcombank (VCB)",
       bankCode: "VCB",
-      accountNumber: "0123456789",
+      accountNumber: "9366048797",
       accountName: "NGUYEN VAN LONG",
-      qrImageUrl: "" // Để trống để tự hiển thị thẻ QR mẫu hoặc dán link ảnh QR của bạn
+      qrImageUrl: "assets/images/qr-groom.jpg"
     },
     bride: {
       label: "Mừng Cô Dâu",
-      bankName: "Techcombank (TCB)",
-      bankCode: "TCB",
-      accountNumber: "9876543210",
+      bankName: "Vietcombank (VCB)",
+      bankCode: "VCB",
+      accountNumber: "1032476326",
       accountName: "NGUYEN THI THUY LINH",
-      qrImageUrl: ""
+      qrImageUrl: "assets/images/qr-bride.jpg"
     }
   },
 

@@ -2666,14 +2666,18 @@ body.is-opened .hero-photo {
    ========================================================================= */
 @media (max-width: 960px) {
   .invitation-grid {
-    grid-template-columns: 1fr;
-    max-width: 460px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(10px, 3vw, 28px);
+    align-items: stretch;
+    max-width: 720px;
     margin-inline: auto;
   }
 
   .arch-portrait-wrap {
+    grid-column: 1 / -1;
     order: -1;
     max-width: 320px;
+    width: 100%;
     margin: 0 auto 12px;
   }
 
@@ -2709,6 +2713,47 @@ body.is-opened .hero-photo {
 }
 
 @media (max-width: 720px) {
+  .family-card {
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .family-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+  }
+
+  .family-parents {
+    font-size: clamp(0.84rem, 3.6vw, 1.05rem);
+    line-height: 1.45;
+  }
+
+  .family-address {
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .family-divider {
+    margin: 14px auto;
+  }
+
+  .couple-role {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+  }
+
+  .couple-fullname {
+    font-size: clamp(1.1rem, 4.8vw, 1.45rem);
+    margin-bottom: 8px;
+  }
+
+  .couple-bio {
+    font-size: 0.76rem;
+    line-height: 1.55;
+  }
+
   .timeline-track {
     left: 14px;
   }
