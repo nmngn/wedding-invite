@@ -1,3 +1,15 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "thuylinh-vanlong-invitation.vercel.app"
+        }
+      ],
+      "destination": "/nha-gai.html"
+    }
+  ]
 }
