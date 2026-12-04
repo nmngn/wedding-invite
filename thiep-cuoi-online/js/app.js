@@ -50,7 +50,7 @@
   // 1. BIND CONFIG TEXT & IMAGES
   // -----------------------------------------------------------------------
   function hydrateConfig() {
-    document.title = `Thiệp Cưới Online — ${cfg.couple.groomShortName} & ${cfg.couple.brideShortName}`;
+    document.title = `Thiệp Cưới Online (${cfg.sideLabel || "Nhà Trai"}) — ${cfg.couple.groomShortName} & ${cfg.couple.brideShortName}`;
 
     document.querySelectorAll("[data-bind]").forEach((el) => {
       const val = getByPath(cfg, el.getAttribute("data-bind"));
@@ -586,7 +586,7 @@
         const fd = new FormData(form);
         const name = String(fd.get("name") || "").trim();
         const relation = String(fd.get("relation") || "").trim();
-        const guestSide = String(fd.get("guestSide") || "Nhà Trai");
+        const guestSide = cfg.sideLabel || "Nhà Trai";
         const attendance = String(fd.get("attendance") || "yes");
         const eventChoice = String(fd.get("eventChoice") || "Tiệc Rượu Chung Vui");
         const guests = Number(fd.get("guests") || 1);
@@ -696,7 +696,7 @@
   // -----------------------------------------------------------------------
   // 8. GIFT BOX MODAL (VIETQR + COPY ACCOUNT)
   // -----------------------------------------------------------------------
-  let activeGiftSide = "groom";
+  let activeGiftSide = cfg.side === "bride" ? "bride" : "groom";
 
   function renderGiftCard(side) {
     activeGiftSide = side;
@@ -766,8 +766,13 @@
 
     function updateGeneratedUrl() {
       const base = window.location.href.split("?")[0].split("#")[0];
+      const currentSide = new URLSearchParams(window.location.search).get("side");
       const name = (guestInput?.value || "").trim();
-      const url = name ? `${base}?name=${encodeURIComponent(name)}` : base;
+      const params = new URLSearchParams();
+      if (currentSide) params.set("side", currentSide);
+      if (name) params.set("name", name);
+      const qs = params.toString();
+      const url = qs ? `${base}?${qs}` : base;
       if (urlOutput) urlOutput.value = url;
     }
 

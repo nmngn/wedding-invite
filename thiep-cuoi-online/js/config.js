@@ -6,7 +6,19 @@
  * hoặc số tài khoản mừng cưới, chỉ cần cập nhật các mục bên dưới.
  */
 
+const urlSide = new URLSearchParams(window.location.search).get("side");
+const host = window.location.hostname.toLowerCase();
+const isBrideHost = host.startsWith("thuylinh-vanlong");
+const isBrideSide =
+  window.WEDDING_SIDE === "bride" ||
+  urlSide === "bride" ||
+  urlSide === "nha-gai" ||
+  isBrideHost;
+
 window.WEDDING_CONFIG = {
+  side: isBrideSide ? "bride" : "groom",
+  sideLabel: isBrideSide ? "Nhà Gái" : "Nhà Trai",
+
   // 1. THÔNG TIN CÔ DÂU & CHÚ RỂ
   couple: {
     groomShortName: "Văn Long",
@@ -37,13 +49,19 @@ window.WEDDING_CONFIG = {
 
   // 2. NGÀY GIỜ CHÍNH THỨC (Dùng cho Đồng hồ Đếm ngược & File Lịch .ics)
   weddingDate: {
-    iso: "2026-12-28T11:00:00+07:00", // YYYY-MM-DDTHH:mm:ss+07:00
+    iso: isBrideSide ? "2026-12-28T09:30:00+07:00" : "2026-12-28T11:00:00+07:00", // YYYY-MM-DDTHH:mm:ss+07:00
     displayDate: "28 · 12 · 2026",
     dayOfWeek: "Thứ Hai",
     solarFull: "Thứ Hai, ngày 28 tháng 12 năm 2026",
     lunarFull: "Nhằm ngày 20 tháng 11 năm Bính Ngọ",
-    calendarTitle: "Lễ Cưới Văn Long & Thuỳ Linh",
-    calendarLocation: "Thôn Hoà Bình, xã Hải Lựu, Tỉnh Phú Thọ",
+    miniCalReception: isBrideSide ? "27/12 · Tiệc Rượu (16:30)" : "27/12 · Tiệc Rượu (17:00)",
+    miniCalCeremony: isBrideSide ? "28/12 · Lễ Thành Hôn (09:30)" : "28/12 · Lễ Thành Hôn (11:00)",
+    calendarTitle: isBrideSide
+      ? "Lễ Cưới Nhà Gái — Văn Long & Thuỳ Linh"
+      : "Lễ Cưới Nhà Trai — Văn Long & Thuỳ Linh",
+    calendarLocation: isBrideSide
+      ? "Thôn Hạ, xã Hải Lựu, Tỉnh Phú Thọ"
+      : "Thôn Hoà Bình, xã Hải Lựu, Tỉnh Phú Thọ",
     calendarDescription: "Trân trọng kính mời bạn đến chung vui trong ngày trọng đại của Văn Long & Thuỳ Linh."
   },
 
@@ -123,32 +141,59 @@ window.WEDDING_CONFIG = {
   ],
 
   // 6. LỊCH TRÌNH SỰ KIỆN & ĐỊA ĐIỂM
-  events: [
-    {
-      id: "reception",
-      badge: "Tiệc Cưới Thân Mật",
-      title: "Tiệc Rượu Chung Vui",
-      time: "17:00 Chiều",
-      dateSolar: "Chủ Nhật, 27.12.2026",
-      dateLunar: "(19/11 Bính Ngọ)",
-      venueName: "Tư Gia Nhà Trai",
-      address: "Thôn Hoà Bình, xã Hải Lựu, Tỉnh Phú Thọ",
-      mapUrl: "https://maps.app.goo.gl/sBN8zkeqUThgNGx2A?g_st=ic",
-      note: "Trân trọng kính mời Quý khách tới dự bữa cơm thân mật chung vui cùng gia đình chúng tôi."
-    },
-    {
-      id: "ceremony",
-      badge: "Nghi Lễ Thành Hôn",
-      title: "Lễ Thành Hôn",
-      time: "11:00 Trưa",
-      dateSolar: "Thứ Hai, 28.12.2026",
-      dateLunar: "(20/11 Bính Ngọ)",
-      venueName: "Tư Gia Nhà Trai",
-      address: "Thôn Hoà Bình, xã Hải Lựu, Tỉnh Phú Thọ",
-      mapUrl: "",
-      note: "Nghi lễ Thành Hôn chính thức được cử hành tại Tư Gia Nhà Trai."
-    }
-  ],
+  events: isBrideSide
+    ? [
+        {
+          id: "reception",
+          badge: "Tiệc Cưới Thân Mật",
+          title: "Tiệc Rượu Chung Vui",
+          time: "16:30 Chiều",
+          dateSolar: "Chủ Nhật, 27.12.2026",
+          dateLunar: "(19/11 Bính Ngọ)",
+          venueName: "Tư Gia Nhà Gái",
+          address: "Thôn Hạ, xã Hải Lựu, Tỉnh Phú Thọ",
+          mapUrl: "",
+          note: "Trân trọng kính mời Quý khách tới dự bữa cơm thân mật chung vui cùng gia đình chúng tôi."
+        },
+        {
+          id: "ceremony",
+          badge: "Nghi Lễ Thành Hôn",
+          title: "Lễ Thành Hôn",
+          time: "09:30 Sáng",
+          dateSolar: "Thứ Hai, 28.12.2026",
+          dateLunar: "(20/11 Bính Ngọ)",
+          venueName: "Tư Gia Nhà Gái",
+          address: "Thôn Hạ, xã Hải Lựu, Tỉnh Phú Thọ",
+          mapUrl: "",
+          note: "Nghi lễ Thành Hôn chính thức được cử hành tại Tư Gia Nhà Gái."
+        }
+      ]
+    : [
+        {
+          id: "reception",
+          badge: "Tiệc Cưới Thân Mật",
+          title: "Tiệc Rượu Chung Vui",
+          time: "17:00 Chiều",
+          dateSolar: "Chủ Nhật, 27.12.2026",
+          dateLunar: "(19/11 Bính Ngọ)",
+          venueName: "Tư Gia Nhà Trai",
+          address: "Thôn Hoà Bình, xã Hải Lựu, Tỉnh Phú Thọ",
+          mapUrl: "https://maps.app.goo.gl/sBN8zkeqUThgNGx2A?g_st=ic",
+          note: "Trân trọng kính mời Quý khách tới dự bữa cơm thân mật chung vui cùng gia đình chúng tôi."
+        },
+        {
+          id: "ceremony",
+          badge: "Nghi Lễ Thành Hôn",
+          title: "Lễ Thành Hôn",
+          time: "11:00 Trưa",
+          dateSolar: "Thứ Hai, 28.12.2026",
+          dateLunar: "(20/11 Bính Ngọ)",
+          venueName: "Tư Gia Nhà Trai",
+          address: "Thôn Hoà Bình, xã Hải Lựu, Tỉnh Phú Thọ",
+          mapUrl: "",
+          note: "Nghi lễ Thành Hôn chính thức được cử hành tại Tư Gia Nhà Trai."
+        }
+      ],
 
   // 7. TIMELINE ĐÊM TIỆC
   schedule: [

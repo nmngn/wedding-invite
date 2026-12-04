@@ -319,8 +319,8 @@
             <span class="mini-cal-empty"></span><span class="mini-cal-empty"></span><span class="mini-cal-empty"></span>
           </div>
           <div class="mini-cal-legend">
-            <span><i class="legend-dot dot-reception"></i> 27/12 · Tiệc Rượu (17:00)</span>
-            <span><i class="legend-dot dot-ceremony"></i> 28/12 · Lễ Thành Hôn (11:00)</span>
+            <span><i class="legend-dot dot-reception"></i> <span data-bind="weddingDate.miniCalReception">27/12 · Tiệc Rượu (17:00)</span></span>
+            <span><i class="legend-dot dot-ceremony"></i> <span data-bind="weddingDate.miniCalCeremony">28/12 · Lễ Thành Hôn (11:00)</span></span>
           </div>
         </div>
 
@@ -362,20 +362,6 @@
                     <button type="button" id="guest-plus" class="stepper-btn" aria-label="Tăng số khách">+</button>
                     <input type="hidden" id="rsvp-guests" name="guests" value="1" />
                   </div>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label>Khách mời của bên nào?</label>
-                <div class="pill-radio-group">
-                  <label class="pill-radio">
-                    <input type="radio" name="guestSide" value="Nhà Trai" checked />
-                    <span>Khách Nhà Trai</span>
-                  </label>
-                  <label class="pill-radio">
-                    <input type="radio" name="guestSide" value="Nhà Gái" />
-                    <span>Khách Nhà Gái</span>
-                  </label>
                 </div>
               </div>
 
